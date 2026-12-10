@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b8a3a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Kalyan Enterprises - Login</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;background:#1b8a3a;color:#fff;font-family:Roboto,Arial,sans-serif}
+.screen{display:none;min-height:100vh;padding:20px 16px 40px;flex-direction:column;align-items:center}
+.screen.active{display:flex}
+h1{font-size:32px;margin:24px 0 8px;text-align:center}
+h2{font-size:26px;margin:16px 0 10px;text-align:center}
+.addr{text-align:center;font-size:16px;line-height:1.5;margin:0 0 22px}
+.card{background:#161616;border-radius:26px;padding:24px 20px;width:100%;max-width:440px}
+.card p{color:#ccc;text-align:center;margin:0 0 16px;font-size:17px;line-height:1.4}
+input{width:100%;padding:15px;margin-bottom:12px;border-radius:16px;border:2px solid #777;background:#3a3a3a;color:#fff;font-size:18px}
+input::placeholder{color:#999}
+label{display:block;color:#aaa;font-size:14px;margin:0 0 4px 4px}
+.btn{width:100%;padding:16px;border:0;border-radius:16px;background:#1b8a3a;color:#fff;font-size:19px;font-weight:700;margin-top:4px}
+.btn.alt{background:#262626;border:2px solid #1b8a3a}
+.btn.role{background:#262626;border:2px solid #1b8a3a;margin-bottom:14px;text-align:left;display:flex;justify-content:space-between}
+.btn.role small{display:block;font-weight:400;font-size:13px;color:#aaa;margin-top:4px}
+.back{background:none;border:0;color:#fff;font-size:17px;align-self:flex-start;padding:8px 0;margin-bottom:2px}
+.link{background:none;border:0;color:#7dff9b;font-size:16px;text-decoration:underline;display:block;margin:14px auto 0}
+.err{color:#ff7b7b;text-align:center;min-height:22px;margin:8px 0 0;font-size:15px}
+.ok{color:#7dff9b;text-align:center;margin:8px 0 0;font-size:16px}
+.note{font-size:14px;color:#999;text-align:center;margin-top:12px}
+.shopcard{background:#262626;border:2px solid #1b8a3a;border-radius:18px;padding:16px;margin-bottom:14px}
+.shopcard b{font-size:21px;display:block}
+.shopcard span{color:#aaa;font-size:15px}
+.row{display:flex;gap:10px}.row>div{flex:1}
+</style>
+</head>
+<body>
+
+<!-- 4: SHOP - NAME + MOBILE -->
+<div class="screen active" id="s-shop">
+  <h1>Kalyan Enterprises</h1>
+  <p class="addr">Opposite Ashok Vatika, next to SBI Main Branch, T.P. Nagar, Korba • 9329888634 • 9 AM - 9 PM</p>
+  <div class="card">
+    <p>Enter your shop name and mobile number before ordering</p>
+    <input id="o-name" autocapitalize="words" class="cap" placeholder="Shop Name *">
+    <input id="o-mob" type="tel" inputmode="numeric" maxlength="10" placeholder="Mobile Number * (10 digit)">
+    <button class="btn" id="o-go" onclick="shopFind()">NEXT ➜</button>
+    <div class="err" id="o-err"></div>
+    <div class="note">Aapki shop database me dhundhi jayegi.</div>
+  </div>
+</div>
+
+<!-- 5: SHOP MILI - SELECT -->
+<div class="screen" id="s-pick">
+  <button class="back" onclick="show('s-shop')">← Back</button>
+  <h1>Shop mil gayi</h1>
+  <div class="card">
+    <p>Apni shop select kariye</p>
+    <button class="shopcard btn" style="text-align:left" onclick="pickShop()">
+      <b id="p-name"></b><span id="p-mob"></span>
+    </button>
+    <button class="btn alt" onclick="show('s-shop')">Ye meri shop nahi hai</button>
+  </div>
+</div>
+
+<!-- 6: SHOP PASSWORD -->
+<div class="screen" id="s-pw">
+  <button class="back" onclick="show('s-pick')">← Back</button>
+  <h1 id="w-name"></h1>
+  <div class="card">
+    <p>Kindly type your password</p>
+    <input id="w-pw" type="password" placeholder="Password *" autocomplete="current-password">
+    <button class="btn" onclick="shopLogin()">LOGIN ➜</button>
+    <div class="err" id="w-err"></div>
+    <button class="link" onclick="openForgot()">Forgot password?</button>
+  </div>
+</div>
+
+<!-- 7: FORGOT PASSWORD -->
+<div class="screen" id="s-forgot">
+  <button class="back" onclick="show('s-pw')">← Back</button>
+  <h1>Forgot Password</h1>
+  <div class="card">
+    <p>Naya password aapke registered mobile <b id="f-mob"></b> ke WhatsApp par bheja jayega.</p>
+    <button class="btn" id="f-go" onclick="forgot('whatsapp')">WhatsApp par bhejo</button>
+    <div class="err" id="f-err"></div>
+    <div class="ok" id="f-ok"></div>
+    <button class="btn alt" id="f-back" style="display:none;margin-top:16px" onclick="show('s-pw')">Password daalne jaiye ➜</button>
+  </div>
+</div>
+
+<!-- 8: PURANA CUSTOMER - PASSWORD BANAO -->
+<div class="screen" id="s-setpw">
+  <button class="back" onclick="show('s-pick')">← Back</button>
+  <h1 id="n-name"></h1>
+  <div class="card">
+    <p>Aap pehle se hamare customer hain. Next login ke liye apna password banaiye.</p>
+    <input id="n-pw1" type="password" placeholder="New Password * (min 4)">
+    <input id="n-pw2" type="password" placeholder="Confirm Password *">
+    <button class="btn" onclick="setPw()">PASSWORD SAVE KARO ➜</button>
+    <div class="err" id="n-err"></div>
+  </div>
+</div>
+
+<!-- 9: NAYA CUSTOMER -->
+<div class="screen" id="s-new">
+  <button class="back" onclick="show('s-shop')">← Back</button>
+  <h2>Naye Customer</h2>
+  <div class="card">
+    <p>Aap hamare database me nahi hain. Kindly pehle apni detail bhariye aur agle login ke liye password banaiye.</p>
+    <label>Shop Name *</label><input id="c-name" autocapitalize="words" class="cap">
+    <label>Mobile Number *</label><input id="c-mob" type="tel" inputmode="numeric" maxlength="10">
+    <label>Address *</label><input id="c-a1" autocapitalize="words" class="cap" placeholder="Dukan / gali / area">
+    <label>Address 2</label><input id="c-a2" autocapitalize="words" class="cap">
+    <label>Landmark</label><input id="c-lm" autocapitalize="words" class="cap">
+    <div class="row">
+      <div><label>District *</label><input id="c-dist" autocapitalize="words" class="cap" value="Korba"></div>
+      <div><label>State *</label><input id="c-state" autocapitalize="words" class="cap" value="Chhattisgarh"></div>
+    </div>
+    <label>GST Number (optional)</label><input id="c-gst" autocapitalize="characters" maxlength="15">
+    <label>Password * (min 4)</label><input id="c-pw1" type="password">
+    <label>Confirm Password *</label><input id="c-pw2" type="password">
+    <button class="btn" onclick="register()">SAVE AUR ORDER PAGE KHOLO ➜</button>
+    <div class="err" id="c-err"></div>
+  </div>
+</div>
+
+<script>
+/* ====== CONFIG: apna Supabase URL aur anon (publishable) key yahan daalo ====== */
+const SUPABASE_URL = "https://lqfjdphopabjwzbggekp.supabase.co";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxxZmpkcGhvcGFiand6YmdnZWtwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2NzQ1NjgsImV4cCI6MjExMTI1MDU2OH0.AfpfXU5P08hB9T8cavmfTmh_fFaRhffAEQd04j2gxyk";
+/* Har role ka apna page - apne asli file names se badal lena */
+const PAGES = { shop:"KE_x5f_ORDER_VER12.html" };
+
+let cur = { name:"", mobile:"", has_pw:false };
+
+const $ = id => document.getElementById(id);
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $(id).classList.add('active'); window.scrollTo(0,0);
+  document.querySelectorAll('.err,.ok').forEach(e=>e.textContent='');
+}
+async function rpc(fn, args){
+  const r = await fetch(SUPABASE_URL+'/rest/v1/rpc/'+fn, {
+    method:'POST',
+    headers:{apikey:SUPABASE_KEY, Authorization:'Bearer '+SUPABASE_KEY, 'Content-Type':'application/json'},
+    body: JSON.stringify(args)
+  });
+  if(!r.ok) throw new Error('server '+r.status);
+  return r.json();
+}
+function lsGet(){ try{ return JSON.parse(localStorage.getItem('ke_shop')||'null'); }catch(e){ return null; } }
+function lsSet(o){ try{ localStorage.setItem('ke_shop', JSON.stringify(o)); }catch(e){} }
+function sess(o){ try{ sessionStorage.setItem('ke_session', JSON.stringify(o)); }catch(e){} }
+const validMob = m => /^[6-9]\d{9}$/.test(m);
+const netErr = 'Server se connect nahi hua, internet ya setup check kariye';
+
+/* ---------- SHOP OWNER ---------- */
+function openShop(){
+  const s = lsGet();
+  if(s && s.mobile){ $('o-name').value=s.name||''; $('o-mob').value=s.mobile; }
+  show('s-shop');
+}
+async function shopFind(){
+  const name=$('o-name').value.trim(), mob=$('o-mob').value.trim(), err=$('o-err');
+  err.textContent='';
+  if(!name){ err.textContent='Shop name bhariye'; return; }
+  if(!validMob(mob)){ err.textContent='10 digit ka sahi mobile number daaliye'; return; }
+  $('o-go').disabled=true; $('o-go').textContent='Dhundh rahe hain...';
+  try{
+    const r = await rpc('ke_shop_find',{p_mobile:mob});
+    if(r.found){
+      cur = { name:r.name, mobile:r.mobile, has_pw:r.has_pw };
+      $('p-name').textContent = r.name;
+      $('p-mob').textContent = 'Mobile: XXXXXX'+r.mobile.slice(-4);
+      show('s-pick');
+    }else{
+      /* database me nahi mila -> naya customer page */
+      $('c-name').value=name; $('c-mob').value=mob;
+      show('s-new');
+    }
+  }catch(e){ err.textContent=netErr; }
+  $('o-go').disabled=false; $('o-go').textContent='NEXT ➜';
+}
+function pickShop(){
+  if(cur.has_pw){
+    $('w-name').textContent = cur.name; $('w-pw').value=''; show('s-pw');
+  }else{
+    $('n-name').textContent = cur.name; $('n-pw1').value=''; $('n-pw2').value=''; show('s-setpw');
+  }
+}
+async function shopLogin(){
+  const pw=$('w-pw').value, err=$('w-err'); err.textContent='';
+  if(!pw){ err.textContent='Password daaliye'; return; }
+  try{
+    const r = await rpc('ke_shop_login',{p_mobile:cur.mobile,p_pw:pw});
+    if(r.locked){ err.textContent='Bahut galat try ho gaye, 15 minute baad dobara kariye'; return; }
+    if(!r.ok){ err.textContent='Password galat hai'; return; }
+    finishShop(r);
+  }catch(e){ err.textContent=netErr; }
+}
+async function setPw(){
+  const a=$('n-pw1').value, b=$('n-pw2').value, err=$('n-err'); err.textContent='';
+  if(a.length<4){ err.textContent='Password kam se kam 4 akshar ka rakhiye'; return; }
+  if(a!==b){ err.textContent='Dono password same nahi hain'; return; }
+  try{
+    const r = await rpc('ke_shop_set_pw',{p_mobile:cur.mobile,p_pw:a});
+    if(!r.ok){ err.textContent = r.err==='haspw' ? 'Password pehle se bana hua hai, login kariye' : 'Save nahi hua'; return; }
+    finishShop({name:cur.name, mobile:cur.mobile});
+  }catch(e){ err.textContent=netErr; }
+}
+async function register(){
+  const v = id=>$(id).value.trim(), err=$('c-err'); err.textContent='';
+  if(!v('c-name')||!validMob(v('c-mob'))||!v('c-a1')||!v('c-dist')||!v('c-state')){
+    err.textContent='* wali saari detail sahi bhariye'; return; }
+  const gst=v('c-gst').toUpperCase();
+  if(gst && gst.length!==15){ err.textContent='GST number 15 akshar ka hona chahiye'; return; }
+  if($('c-pw1').value.length<4){ err.textContent='Password kam se kam 4 akshar ka rakhiye'; return; }
+  if($('c-pw1').value!==$('c-pw2').value){ err.textContent='Dono password same nahi hain'; return; }
+  try{
+    const r = await rpc('ke_shop_register',{
+      p_name:v('c-name'), p_mobile:v('c-mob'), p_address1:v('c-a1'), p_address2:v('c-a2'),
+      p_landmark:v('c-lm'), p_district:v('c-dist'), p_state:v('c-state'), p_gst:gst, p_pw:$('c-pw1').value });
+    if(!r.ok){ err.textContent = r.err==='exists' ? 'Ye mobile pehle se registered hai, wapas jaakar login kariye' : 'Save nahi hua, detail check kariye'; return; }
+    fetch(SUPABASE_URL+'/functions/v1/ke-sheet-sync',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({kind:'customer',mobile:r.mobile})}).catch(()=>{});
+    lsSet({name:r.name, mobile:r.mobile, address1:v('c-a1'), address2:v('c-a2'), landmark:v('c-lm'),
+           district:v('c-dist'), state:v('c-state'), gst:gst});
+    finishShop({name:r.name, mobile:r.mobile});
+  }catch(e){ err.textContent=netErr; }
+}
+function finishShop(r){
+  const old = lsGet() || {};
+  lsSet(Object.assign(old,{name:r.name, mobile:r.mobile,
+    address1:r.address1||old.address1, address2:r.address2||old.address2, landmark:r.landmark||old.landmark,
+    district:r.district||old.district, state:r.state||old.state, gst:r.gst||old.gst}));
+  sess({role:'shop', shop_name:r.name, mobile:r.mobile});
+  location.href = PAGES.shop;
+}
+
+/* ---------- FORGOT PASSWORD ---------- */
+function openForgot(){
+  $('f-mob').textContent = 'XXXXXX'+cur.mobile.slice(-4);
+  $('f-back').style.display='none'; $('f-go').disabled=false; show('s-forgot');
+}
+async function forgot(ch){
+  $('f-err').textContent=''; $('f-ok').textContent='';
+  try{
+    const r = await rpc('ke_shop_forgot',{p_mobile:cur.mobile,p_channel:ch});
+    if(r.limit){ $('f-err').textContent='Bahut baar try ho gaya, 1 ghante baad dobara kariye'; return; }
+    if(!r.ok){ $('f-err').textContent='Abhi bhej nahi paye, thodi der baad try kariye'; return; }
+    $('f-go').disabled=true;
+    let s2={ok:false};
+    try{
+      const x = await fetch(SUPABASE_URL+'/functions/v1/ke-send-outbox',{method:'POST',
+        headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:'{}'});
+      s2 = await x.json();
+    }catch(e){}
+    $('f-go').disabled=false;
+    if(!s2.ok || s2.sent<1){ $('f-err').textContent='WhatsApp message abhi nahi ja paya. Thodi der baad dobara try kariye ya dukan par 9329888634 par call kariye.'; return; }
+    $('f-ok').textContent='Naya password WhatsApp par bhej diya gaya hai. Message aane ke baad login kariye.';
+    $('f-back').style.display='block';
+  }catch(e){ $('f-err').textContent=netErr; }
+}
+document.querySelectorAll('input.cap').forEach(el=>el.addEventListener('input',()=>{
+  const v=el.value.replace(/(^|\s)([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+  if(v!==el.value){const p=el.selectionStart;el.value=v;try{el.setSelectionRange(p,p)}catch(e){}}
+}));
+(function(){const s=lsGet();if(s&&s.mobile){$('o-name').value=s.name||'';$('o-mob').value=s.mobile}})();
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }
+</script>
+</body>
+</html>

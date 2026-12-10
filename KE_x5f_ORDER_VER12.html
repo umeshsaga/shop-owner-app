@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b8a3a"><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><title>Kalyan Enterprises - Order</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#f1f5f1;font-family:Roboto,Arial,sans-serif;color:#222;padding-bottom:190px}
+.hd{background:#1b8a3a;color:#fff;text-align:center;padding:16px 12px 20px;border-radius:0 0 30px 30px}
+.hd h1{margin:6px 0;font-size:28px}.hd p{margin:0 0 12px;line-height:1.5}
+.pill{border:2px solid #fff;background:#fff;color:#1b8a3a;border-radius:30px;padding:10px 18px;font-weight:700;font-size:16px;margin:3px}
+.pill.red{background:#e53935;color:#fff;border-color:#e53935}
+.tabs{display:flex;gap:10px;padding:14px 16px 4px}
+.tab{flex:1;padding:14px 2px;line-height:1.25;border-radius:16px;border:3px solid #1b8a3a;background:#fff;color:#1b8a3a;font-weight:800;font-size:17px}
+.tab.on{background:#1b8a3a;color:#fff}.tab.l{border-color:#f57c00;color:#f57c00}.tab.l.on{background:#f57c00;color:#fff}
+.lock{color:#777;text-align:center;margin:6px 16px;font-size:15px}
+.shop{margin:10px 16px;border:2px solid #1b8a3a;background:#e8f5e9;border-radius:18px;padding:14px 18px;color:#1b8a3a;font-size:20px;font-weight:700;line-height:1.6}
+.shop span{color:#222;font-weight:500}
+.sr{margin:10px 16px;background:#fff;border:2px solid #ddd;border-radius:30px;padding:0 18px}
+.sr input{width:100%;border:0;outline:0;font-size:18px;padding:15px 0;background:none}
+.cnt{margin:12px 20px;font-weight:700;font-size:18px}
+.chips{display:flex;gap:10px;overflow-x:auto;padding:6px 16px 12px}
+.chip{white-space:nowrap;border:2px solid #ccc;background:#fff;border-radius:30px;padding:12px 18px;font-weight:700;font-size:16px}
+.chip.on{background:#1b8a3a;color:#fff;border-color:#1b8a3a}.chip b{background:#f57c00;color:#fff;border-radius:20px;padding:2px 10px;margin-left:6px;font-size:14px}
+.p{background:#fff;margin:10px 16px;border-radius:16px;padding:14px;box-shadow:0 1px 4px #0002}
+.p h4{margin:0 0 4px;font-size:17px}.p small{color:#666}
+.q{display:flex;gap:10px;margin-top:10px;align-items:center}.q label{font-size:12px;color:#666;display:block}
+.q input{width:100%;padding:10px;border:2px solid #bbb;border-radius:12px;font-size:18px;text-align:center}
+.q div{flex:1}.amt{font-weight:800;color:#1b8a3a;min-width:80px;text-align:right}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-radius:26px 26px 0 0;padding:14px 20px 18px;box-shadow:0 -3px 12px #0003;text-align:center}
+.bar h3{margin:0 0 4px;font-size:24px}.bar p{margin:0 0 10px;color:#666;font-size:15px}
+.send{width:100%;padding:18px;border:0;border-radius:18px;background:#25c45a;color:#fff;font-size:22px;font-weight:800}
+.row{background:#fff;margin:10px 16px;border-radius:14px;padding:14px;box-shadow:0 1px 4px #0002;line-height:1.5}
+.dh{margin:16px 20px 4px;font-weight:800;color:#1b8a3a;font-size:17px}.ob{display:block;width:calc(100% - 32px);margin:8px 16px;text-align:left;background:#fff;border:2px solid #1b8a3a;border-radius:14px;padding:16px;font-size:18px;font-weight:700;color:#222}.ob span{float:right;color:#1b8a3a}.re{width:calc(100% - 32px);margin:16px;padding:18px;border:0;border-radius:16px;background:#f57c00;color:#fff;font-size:21px;font-weight:800}.bk{margin:14px 16px 0;padding:10px 18px;border:2px solid #1b8a3a;background:#fff;color:#1b8a3a;border-radius:30px;font-weight:700;font-size:16px}.lt{width:100%;border-collapse:collapse;font-size:13px;background:#fff}.lt th{background:#1b8a3a;color:#fff;padding:8px 4px;position:sticky;top:0}.lt td{padding:8px 4px;border-bottom:1px solid #ddd;text-align:right}.lt td:nth-child(1),.lt td:nth-child(2){text-align:left}.dr{color:#e53935}.cr{color:#1b8a3a}.in{display:block;width:calc(100% - 32px);margin:10px 16px;padding:15px;border:2px solid #bbb;border-radius:14px;font-size:19px}.msg{text-align:center;color:#777;margin:30px}
+</style></head><body>
+<div class="hd"><h1>Kalyan Enterprises</h1><p>Opposite Ashok Vatika, next to SBI Main Branch, T.P. Nagar, Korba • 9329888634 • 9 AM - 9 PM</p>
+<button class="pill" onclick="location.href='index.html'">← Go Back</button>
+<button class="pill red" onclick="logout()">🚪 Logout</button></div>
+<div class="tabs" id="tabs"><button class="tab on" id="t-order" onclick="tab('order')">🛒 ORDER</button>
+<button class="tab" id="t-sum" onclick="tab('sum')">📋 ORDER HISTORY</button>
+<button class="tab l" id="t-led" onclick="tab('led')">📒 LEDGER</button></div>
+<div class="lock" id="lock">🔒 LOCKED - Sirf order kar sakte ho, koi change nahi hoga</div>
+<div class="shop" id="shopbox">Shop: <span id="sn"></span><br>Mobile: <span id="sm"></span><div id="sd" style="font-size:14px;font-weight:400;color:#333;line-height:1.5;margin-top:4px"></div></div>
+
+<div id="v-order"><div class="sr"><input id="q" placeholder="🔍 Search... Burbon, Nata, Clear" oninput="draw()"></div>
+<div class="cnt" id="cnt"></div><div class="chips" id="chips"></div><div id="list"></div></div>
+<div id="v-sum" style="display:none"></div><div id="v-det" style="display:none"></div><div id="v-pay" style="display:none"></div><div id="v-led" style="display:none"></div>
+
+<div class="bar" id="bar"><h3 id="tot">Total: Rs 0 | 0 Unit</h3>
+<p>WhatsApp opens when you tap Order - the message is pre-written, just tap Send</p>
+<button class="send" id="sb" onclick="sendOrder()">SEND ON WHATSAPP ➜</button></div>
+
+<script>
+const URL_="https://lqfjdphopabjwzbggekp.supabase.co",KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxxZmpkcGhvcGFiand6YmdnZWtwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2NzQ1NjgsImV4cCI6MjExMTI1MDU2OH0.AfpfXU5P08hB9T8cavmfTmh_fFaRhffAEQd04j2gxyk",SHOP_WA="919329888634";const UPI_ID="idb260300700420@idbi",UPI_NAME="Kalyan Enterprises";
+let S=null;try{S=JSON.parse(sessionStorage.getItem('ke_session')||'null')}catch(e){}
+if(!S||S.role!=='shop')location.replace('index.html');
+const H={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'};
+const $=id=>document.getElementById(id);let P=[],cat='All',Q={},C=null;
+$('sn').textContent=S&&S.shop_name;$('sm').textContent=S&&S.mobile;
+async function rpc(f,a){const r=await fetch(URL_+'/rest/v1/rpc/'+f,{method:'POST',headers:H,body:JSON.stringify(a)});if(!r.ok)throw 1;return r.json()}
+async function get(p){const r=await fetch(URL_+'/rest/v1/'+p,{headers:H});if(!r.ok)throw 1;return r.json()}
+function logout(){try{sessionStorage.removeItem('ke_session')}catch(e){}location.href='index.html'}
+async function init(){try{const c=(await get('customers?select=name,mobile,address1,address2,landmark,district,state,gst&mobile=ilike.*'+S.mobile+'&limit=1'))[0];
+  if(c){C=c;S.shop_name=c.name||S.shop_name;$('sn').textContent=S.shop_name;
+   const ad=[c.address1,c.address2,c.landmark,c.district,c.state].filter(Boolean).join(', ');
+   $('sd').innerHTML=(ad?'Address: '+ad:'')+(c.gst?'<br>GST: '+c.gst:'')}}catch(e){}
+try{P=await get('products?select=name,cat,mrp,rate,case_qty,unit_label&order=name');try{const st=await get('stock?select=name,qty');const z=new Set(st.filter(x=>Number(x.qty)<=0).map(x=>x.name));P.forEach(p=>p.out=z.has(p.name))}catch(e){}draw()}catch(e){$('list').innerHTML='<div class="msg">Products load nahi hue, internet check kariye</div>'}}
+function draw(){
+  const s=$('q').value.toLowerCase(),cats={},A=P.filter(p=>!p.out);A.forEach(p=>cats[p.cat||'Other']=(cats[p.cat||'Other']||0)+1);
+  $('chips').innerHTML=['All',...Object.keys(cats)].map(c=>'<button class="chip '+(c===cat?'on':'')+'" onclick="cat=this.dataset.c;draw()" data-c="'+c.replace(/"/g,'')+'">'+c+' <b>'+(c==='All'?A.length:cats[c])+'</b></button>').join('');
+  const L=P.filter(p=>!p.out&&(cat==='All'||(p.cat||'Other')===cat)&&(p.name+' '+(p.brand||'')).toLowerCase().includes(s));
+  $('cnt').textContent='📦 Total Products: '+L.length;
+  $('list').innerHTML=L.map(p=>{const i=P.indexOf(p),q=Q[i]||{c:0,l:0};
+   return '<div class="p"><h4>'+p.name+'</h4><small>MRP '+p.mrp+' • Rate Rs '+p.rate+'/'+p.unit_label+(p.case_qty?' • 1 case = '+p.case_qty:'')+'</small><div class="q">'
+   +'<div><label>Case</label><input type="number" min="0" inputmode="numeric" value="'+(q.c||'')+'" oninput="setQ('+i+',\'c\',this.value)"></div>'
+   +'<div><label>'+p.unit_label+'</label><input type="number" min="0" inputmode="numeric" value="'+(q.l||'')+'" oninput="setQ('+i+',\'l\',this.value)"></div>'
+   +'<div class="amt" id="a'+i+'">'+amt(i)+'</div></div></div>'}).join('')||'<div class="msg">Koi product nahi mila</div>';tot()}
+function units(i){const q=Q[i]||{};return (q.c||0)*(P[i].case_qty||0)+(q.l||0)}
+function amt(i){const a=units(i)*P[i].rate;return a?'Rs '+a:''}
+function setQ(i,k,v){Q[i]=Q[i]||{c:0,l:0};Q[i][k]=Math.max(0,parseInt(v)||0);const e=$('a'+i);if(e)e.textContent=amt(i);tot()}
+function lines(){return Object.keys(Q).map(Number).filter(i=>units(i)>0&&!P[i].out)}
+function tot(){let t=0,u=0;lines().forEach(i=>{t+=units(i)*P[i].rate;u+=units(i)});$('tot').textContent='Total: Rs '+t+' | '+u+' Unit'}
+function tab(t){['order','sum','led','det','pay'].forEach(x=>{$('v-'+x).style.display=x===t?'block':'none';$('t-'+x)&&$('t-'+x).classList.toggle('on',x===t)});['tabs','lock','shopbox'].forEach(x=>$(x).style.display=(t==='det'||t==='pay')?'none':'');$('bar').style.display=t==='order'?'block':'none';window.scrollTo(0,0);if(t==='sum')hist(t);if(t==='led')ledger()}
+
+const fd=d=>d?d.split('-').reverse().join('-'):'-';let DUE=0,ALLOC=null,BL=[];
+async function ledger(){const el=$('v-led');el.innerHTML='<div class="msg">Load ho raha hai...</div>';
+ try{const [r,bl]=await Promise.all([rpc('ke_ledger',{p_mobile:S.mobile}),rpc('ke_bills',{p_mobile:S.mobile})]);BL=bl.filter(x=>+x.due>0);let L=[];
+  r.orders.forEach(x=>{L.push({d:x.d,p:'Order '+x.no,dr:+x.total,cr:0});if(+x.paid>0)L.push({d:x.d,p:'Payment (order '+x.no+')',dr:0,cr:+x.paid})});
+  r.pays.forEach(x=>L.push({d:x.d,p:(x.mode||'UPI')+' Payment'+(x.no?' - '+x.no:'')+(x.txn?' '+x.txn:''),dr:0,cr:+x.amt}));
+  L.sort((a,b)=>(a.d||'')<(b.d||'')?-1:(a.d||'')>(b.d||'')?1:0);let b=0,T=0,C=0;
+  const rows=L.map(x=>{b+=x.dr-x.cr;T+=x.dr;C+=x.cr;return '<tr><td>'+fd(x.d)+'</td><td>'+x.p+'</td><td class="dr">'+(x.dr||'')+'</td><td class="cr">'+(x.cr||'')+'</td><td><b>'+b+'</b></td></tr>'}).join('');
+  DUE=b;LL=L;const pend=r.pending.filter(x=>x.st==='pending'),rej=r.pending.filter(x=>x.st==='rejected');
+  el.innerHTML='<div class="row"><b>📒 '+S.shop_name+'</b><br>Total Debit: Rs '+T+' • Credit: Rs '+C+'<br><b style="color:'+(b>0?'#e53935':'#1b8a3a')+'">Baaki (Balance): Rs '+b+'</b></div>'
+   
+   +(BL.length?'<div class="row"><b>🧾 Bill-wise Baaki</b> <small>(sabse purana bill pehle se chuna hua hai)</small><br><button class="bk" style="margin:8px 0" onclick="document.querySelectorAll(\'.bc\').forEach(c=>c.checked=true)">Sab bill chuniye</button>'+BL.map((x,i)=>'<label style="display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #eee"><span><input type="checkbox" class="bc" value="'+i+'"'+(i===0?' checked':'')+' style="width:20px;height:20px;vertical-align:middle"> '+x.no+'<br><small>'+fd(x.d)+' • Total '+x.total+' • Paid '+x.paid+'</small></span><b class="dr">Rs '+x.due+'</b></label>').join('')+'<button class="re" style="margin:12px 0 0;width:100%;background:#f57c00" onclick="paySel()">💳 CHUNE HUE BILL KI PAYMENT</button></div>':'<div class="row">✅ Koi bill baaki nahi hai</div>')
+   +(pend.length?'<div class="row" style="background:#fff8e1">⏳ Approval pending: '+pend.map(x=>'Rs '+x.amt+' ('+x.txn+')').join(', ')+'</div>':'')
+   +(rej.length?'<div class="row" style="background:#ffebee">❌ Reject hui: '+rej.map(x=>'Rs '+x.amt+' ('+x.txn+')').join(', ')+'</div>':'')
+   +'<div id="lf"></div><div id="lv"></div>'
+  ;ledView()
+ }catch(e){el.innerHTML='<div class="msg">Ledger load nahi hua, internet check kariye</div>'}}
+function recalc(){const t=[...document.querySelectorAll('.ba')].reduce((a,e)=>a+(+e.value||0),0);$('pa').value=Math.round(t*100)/100;qr()}
+function fixAlloc(){const es=[...document.querySelectorAll('.ba')];if(!es.length)return;ALLOC=es.map(e=>({no:e.dataset.no,amt:Math.round((+e.value||0)*100)/100,max:+e.dataset.max}));
+ if(ALLOC.some(x=>x.amt>x.max))throw 'max';ALLOC=ALLOC.filter(x=>x.amt>0).map(x=>({no:x.no,amt:x.amt}));if(!ALLOC.length)ALLOC=null}
+function paySel(){const s=[...document.querySelectorAll('.bc:checked')].map(c=>({no:BL[c.value].no,amt:+BL[c.value].due}));if(!s.length){alert('Pehle koi bill chuniye');return}payScreen(s)}
+function payScreen(sel){ALLOC=sel&&sel.length?sel:null;tab('pay');$('v-pay').innerHTML='<button class="bk" onclick="tab(\'led\')">← Ledger</button><h2 style="text-align:center;color:#1b8a3a">UPI Payment</h2>'+(ALLOC||[]).map(x=>'<div class="row"><b>'+x.no+'</b> <small>(baaki Rs '+x.amt+')</small><input class="in ba" style="margin:8px 0 0;width:100%" type="number" inputmode="decimal" data-no="'+x.no+'" data-max="'+x.amt+'" value="'+x.amt+'" oninput="recalc()"></div>').join('')
+ +'<input class="in" id="pa" type="number" inputmode="decimal" placeholder="Amount (Rs)" oninput="qr()"'+(ALLOC?' readonly':'')+' value="'+(ALLOC?ALLOC.reduce((a,x)=>a+x.amt,0):(DUE>0?DUE:''))+'"><div class="row" id="qrbox" style="text-align:center"></div>'
+ +(UPI_ID?'<button class="re" style="background:#1565c0" onclick="upiOpen()">📲 UPI APP KHOLO</button>':'')
+ +'<input class="in" id="pt" placeholder="UPI Transaction / Ref ID * (payment ke baad)" autocapitalize="characters">'
+ +'<button class="re" style="background:#1b8a3a" onclick="paySubmit()">✅ PAYMENT KAR DI - APPROVAL BHEJO</button><div id="pm" class="msg" style="margin:10px 20px">Payment sirf UPI se hoti hai. Admin approve karega tab ledger me jud jayegi.</div>';qr()}
+function upiUrl(a){return 'upi://pay?pa='+encodeURIComponent(UPI_ID)+'&pn='+encodeURIComponent(UPI_NAME)+'&am='+a.toFixed(2)+'&cu=INR&tn='+encodeURIComponent('Ledger '+S.mobile)}
+function qr(){const b=$('qrbox');if(!b)return;if(!UPI_ID){b.innerHTML='<small>UPI ID abhi set nahi hai. Dukan par 9329888634 par sampark kariye.</small>';return}
+ const a=parseFloat($('pa').value)||0;b.innerHTML='<b>📷 Scan karke payment kariye</b><div id="qrc" style="display:flex;justify-content:center;margin:12px 0"></div>'
+  +'<div style="line-height:1.7">Naam: <b>'+UPI_NAME+'</b><br>UPI ID: <b>'+UPI_ID+'</b><br>Amount: <b>'+(a?'Rs '+a:'(upar amount daaliye)')+'</b></div><button class="bk" onclick="copyUpi()">📋 UPI ID copy</button>';
+ try{new QRCode($('qrc'),{text:upiUrl(a),width:200,height:200})}catch(e){$('qrc').textContent='QR load nahi hua, UPI ID se payment kariye'}}
+function copyUpi(){try{navigator.clipboard.writeText(UPI_ID);alert('UPI ID copy ho gayi: '+UPI_ID)}catch(e){alert(UPI_ID)}}
+function upiOpen(){const a=parseFloat($('pa').value);if(!(a>0)){$('pm').textContent='Pehle amount daaliye';return}
+ location.href=upiUrl(a)}
+async function paySubmit(){try{fixAlloc()}catch(e){$('pm').textContent='Bill ke baaki se zyada amount nahi ho sakta';return}recalc();const a=parseFloat($('pa').value),t=$('pt').value.trim(),m=$('pm');
+ if(!(a>0)){m.textContent='Amount daaliye';return}if(t.length<6){m.textContent='UPI Transaction / Ref ID daaliye (kam se kam 6 akshar)';return}
+ try{const r=await rpc('ke_pay_submit',{p_mobile:S.mobile,p_amount:a,p_txn:t,p_alloc:ALLOC});
+  if(!r.ok){m.textContent=r.err==='alloc'?'Bill ki raqam badal gayi hai, ledger dobara kholiye':r.err==='dup'?'Ye Transaction ID pehle se bheji ja chuki hai':r.err==='many'?'Pehle ki pending payments approve hone dijiye':'Request nahi gayi, detail check kariye';return}
+  m.innerHTML='✅ Request admin ko bhej di gayi. Approve hone par ledger me dikhegi.';
+  setTimeout(()=>{location.href='https://wa.me/'+SHOP_WA+'?text='+encodeURIComponent('*Payment Approval Request*\nShop: '+S.shop_name+'\nMobile: '+S.mobile+'\nAmount: Rs '+a+(ALLOC?'\nBills: '+ALLOC.map(x=>x.no+' Rs '+x.amt).join(', '):'\nBill: Auto (purane pehle)')+'\nUPI Ref: '+t.toUpperCase())},900)
+ }catch(e){m.textContent=netErr}}
+const netErr='Server se connect nahi hua, internet check kariye';
+
+let LL=[],MODE='date',FR='',TO_='';
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function setMode(m){MODE=m;if(m!=='custom'){FR='';TO_=''}ledView()}
+function setRange(a,b){MODE='custom';FR=a;TO_=b;ledView();window.scrollTo(0,0)}
+function ledView(){
+ const chips=[['date','📅 Date Wise'],['month','🗓 Month Wise'],['year','📆 Year Wise'],['custom','🔎 Custom Date']].map(x=>'<button class="chip '+(MODE===x[0]?'on':'')+'" onclick="setMode(\''+x[0]+'\')">'+x[1]+'</button>').join('');
+ $('lf').innerHTML='<div class="chips">'+chips+'</div>'+(MODE==='custom'?'<div class="row"><label>From</label><input class="in" style="margin:4px 0 8px;width:100%" type="date" id="cf" value="'+FR+'"><label>To</label><input class="in" style="margin:4px 0 8px;width:100%" type="date" id="ct" value="'+TO_+'"><button class="re" style="margin:4px 0 0;width:100%;background:#1b8a3a" onclick="FR=$(\'cf\').value;TO_=$(\'ct\').value;ledView()">DEKHO</button></div>':'');
+ const el=$('lv');if(!LL.length){el.innerHTML='<div class="msg">Ledger me abhi koi entry nahi hai</div>';return}
+ if(MODE==='month'||MODE==='year'){const n=MODE==='month'?7:4,G={};
+  LL.forEach(x=>{const k=x.d?String(x.d).slice(0,n):'NA';G[k]=G[k]||{dr:0,cr:0};G[k].dr+=x.dr;G[k].cr+=x.cr});
+  let b=0;const ks=Object.keys(G).sort((a,c)=>a==='NA'?-1:c==='NA'?1:a<c?-1:1);
+  const rows=ks.map(k=>{const g=G[k];b+=g.dr-g.cr;const lab=k==='NA'?'Date nahi':MODE==='month'?MN[+k.slice(5,7)-1]+' '+k.slice(0,4):k;
+   const fr=k==='NA'?'':MODE==='month'?k+'-01':k+'-01-01',to=k==='NA'?'':MODE==='month'?k+'-31':k+'-12-31';
+   return '<tr onclick="'+(k==='NA'?'':'setRange(\''+fr+'\',\''+to+'\')')+'"><td colspan="2"><b>'+lab+'</b> <small>➜</small></td><td class="dr">'+(g.dr||'')+'</td><td class="cr">'+(g.cr||'')+'</td><td><b>'+b+'</b></td></tr>'}).join('');
+  el.innerHTML='<div style="margin:6px 8px;overflow-x:auto"><table class="lt"><tr><th colspan="2">'+(MODE==='month'?'Mahina':'Saal')+'</th><th>Debit</th><th>Credit</th><th>Closing</th></tr>'+rows+'</table></div><div class="msg" style="margin:6px">Kisi bhi row par tap karke uski poori detail dekhiye</div>';return}
+ let op=0,E=LL;
+ if(MODE==='custom'&&(FR||TO_)){op=LL.filter(x=>FR&&x.d&&x.d<FR).reduce((a,x)=>a+x.dr-x.cr,0);E=LL.filter(x=>x.d&&(!FR||x.d>=FR)&&(!TO_||x.d<=TO_))}
+ let b=op,T=0,C=0;const rows=E.map(x=>{b+=x.dr-x.cr;T+=x.dr;C+=x.cr;return '<tr><td>'+fd(x.d)+'</td><td>'+x.p+'</td><td class="dr">'+(x.dr||'')+'</td><td class="cr">'+(x.cr||'')+'</td><td><b>'+b+'</b></td></tr>'}).join('');
+ el.innerHTML=(MODE==='custom'&&(FR||TO_)?'<div class="row">📅 '+(FR?fd(FR):'Shuru')+' se '+(TO_?fd(TO_):'Aaj tak')+'<br>Opening Balance: <b>Rs '+op+'</b></div>':'')
+  +(E.length?'<div style="margin:6px 8px;overflow-x:auto"><table class="lt"><tr><th>Date</th><th>Particulars</th><th>Debit</th><th>Credit</th><th>Balance</th></tr>'+rows+'<tr style="background:#e8f5e9"><td colspan="2"><b>Total</b></td><td class="dr"><b>'+T+'</b></td><td class="cr"><b>'+C+'</b></td><td><b>'+b+'</b></td></tr></table></div>':'<div class="msg">Is date range me koi entry nahi hai</div>')}
+async function hist(t){const el=$('v-'+t);el.innerHTML='<div class="msg">Load ho raha hai...</div>';
+  try{const o=await get('orders?select=order_no,order_date,total,units,paid_amt,stage&mobile=eq.'+S.mobile+'&order=id.desc&limit=100');
+   if(!o.length){el.innerHTML='<div class="msg">Abhi koi order nahi hai</div>';return}
+   if(t==='sum'){let last='',h='';o.forEach(r=>{const d=r.order_date?r.order_date.split('-').reverse().join('-'):'-';if(d!==last){h+='<div class="dh">📅 '+d+'</div>';last=d}h+='<button class="ob" onclick="detail(\''+r.order_no+'\')">'+r.order_no+' <span>➜</span></button>'});el.innerHTML=h}
+   else{const T=o.reduce((a,r)=>a+Number(r.total||0),0),Pd=o.reduce((a,r)=>a+Number(r.paid_amt||0),0);
+    el.innerHTML='<div class="row"><b>Total Order: Rs '+T+'</b><br>Paid: Rs '+Pd+'<br><b style="color:#e53935">Baaki: Rs '+(T-Pd)+'</b></div>'+o.map(r=>'<div class="row">'+r.order_no+'<br>Rs '+r.total+' • Paid Rs '+(r.paid_amt||0)+'</div>').join('')}
+  }catch(e){el.innerHTML='<div class="msg">Load nahi hua, internet check kariye</div>'}}
+let D=[];
+async function detail(no){tab('det');const el=$('v-det');el.innerHTML='<div class="msg">Load ho raha hai...</div>';
+  try{const [h]=await get('orders?select=order_no,order_date,order_time,total,units,stage&order_no=eq.'+encodeURIComponent(no)+'&mobile=eq.'+S.mobile);
+   D=await get('order_items?select=product,unit_label,cases,loose_units,total_units,rate,amount&order_no=eq.'+encodeURIComponent(no)+'&order=line_no');
+   const d=h&&h.order_date?h.order_date.split('-').reverse().join('-'):'';
+   el.innerHTML='<button class="bk" onclick="tab(\'sum\')">← Order History</button><div class="row"><b>'+no+'</b><br>📅 '+d+' '+((h&&h.order_time)||'').slice(0,5)+'<br>'+(h?h.units:0)+' Unit • <b>Total Rs '+(h?h.total:0)+'</b></div>'
+   +(D.map((x,n)=>'<div class="row"><b>'+(n+1)+'. '+x.product+'</b>'+((P.find(p=>p.name===x.product)||{}).out?' <span style="color:#e53935;font-weight:700">❌ Stock nahi hai</span>':'')+'<br>'+(x.cases?x.cases+' Case ':'')+(x.loose_units?x.loose_units+' '+x.unit_label+' ':'')+'• Rate Rs '+x.rate+'<br><b>Rs '+x.amount+'</b></div>').join('')||'<div class="msg">Is order ki detail nahi mili</div>')
+   +(D.length?'<button class="re" onclick="reorder()">🔁 REORDER</button>':'')
+  }catch(e){el.innerHTML='<button class="bk" onclick="tab(\'sum\')">← Order History</button><div class="msg">Load nahi hua, internet check kariye</div>'}}
+function reorder(){Q={};let miss=[];D.forEach(x=>{const i=P.findIndex(p=>p.name===x.product);if(i<0||P[i].out)miss.push(x.product);else Q[i]={c:x.cases||0,l:x.loose_units||0}});
+  cat='All';$('q').value='';tab('order');draw();
+  if(miss.length)alert('Is product ka stock nahi hai:\n\n'+miss.join('\n')+'\n\nBaaki products cart me aa gaye hain.');else alert('Purana order cart me aa gaya hai. Check karke SEND ON WHATSAPP dabaiye.')}
+async function sendOrder(){
+  const L=lines();if(!L.length){alert('Pehle koi product chuniye');return}
+  const d=new Date(),p2=n=>String(n).padStart(2,'0'),dt=d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),tm=p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds());
+  const no='KE-'+p2(d.getDate())+p2(d.getMonth()+1)+String(d.getFullYear()).slice(2)+'-'+S.mobile.slice(-3)+'-'+p2(d.getHours())+p2(d.getMinutes())+p2(d.getSeconds());
+  let T=0,U=0,txt=[];const items=L.map((i,n)=>{const p=P[i],q=Q[i],u=units(i),a=u*p.rate;T+=a;U+=u;txt.push((n+1)+'. '+p.name+' - '+(q.c?q.c+' case ':'')+(q.l?q.l+' '+p.unit_label:'')+' = Rs '+a);
+    return{order_no:no,line_no:n+1,product:p.name,unit_label:p.unit_label,cases:q.c||0,case_qty:p.case_qty||0,loose_units:q.l||0,total_units:u,rate:p.rate,catalog_rate:p.rate,scheme:'',amount:a}});
+  $('sb').disabled=true;$('sb').textContent='Save ho raha hai...';
+  try{let r=await fetch(URL_+'/rest/v1/orders',{method:'POST',headers:H,body:JSON.stringify({order_no:no,order_date:dt,order_time:tm,dt:dt+' '+tm,shop:S.shop_name,mobile:S.mobile,items:txt.join('\n'),total:T,units:U,stage:'order'})});
+   if(!r.ok)throw 1;r=await fetch(URL_+'/rest/v1/order_items',{method:'POST',headers:H,body:JSON.stringify(items)});if(!r.ok)throw 1;
+   fetch(URL_+'/functions/v1/ke-sheet-sync',{method:'POST',headers:H,keepalive:true,body:JSON.stringify({kind:'order',order_no:no})}).catch(()=>{});
+   const m='*New Order '+no+'*\nShop: '+S.shop_name+'\nMobile: '+S.mobile+(C&&C.address1?'\nAddress: '+[C.address1,C.address2,C.landmark,C.district].filter(Boolean).join(', '):'')+'\n\n'+txt.join('\n')+'\n\n*Total: Rs '+T+' | '+U+' Unit*';
+   Q={};draw();window.location.href='https://wa.me/'+SHOP_WA+'?text='+encodeURIComponent(m);
+  }catch(e){alert('Order save nahi hua, internet check karke dobara try kariye')}
+  $('sb').disabled=false;$('sb').textContent='SEND ON WHATSAPP ➜'}
+init();
+</script></body></html>
